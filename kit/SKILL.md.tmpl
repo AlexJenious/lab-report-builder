@@ -6,11 +6,13 @@ description: Does a lab assignment and writes its report as a .docx in the exact
 # Lab report: {{TITLE}}
 
 This skill has three parts. Read them before writing:
-- `rules.md`: formatting rules in plain words (generated from `rules.json`, which the scripts apply).
-- `style.md`: how the text is written (voice, section contents, length, phrases).
-- `profile.md`: student data, file naming, where to save, delivery agreements.
+- `{{SKILL_DIR}}/rules.md`: formatting rules in plain words (generated from `rules.json`, which the scripts apply).
+- `{{SKILL_DIR}}/style.md`: how the text is written (voice, section contents, length, phrases).
+- `{{SKILL_DIR}}/profile.md`: student data, file naming, where to save, delivery agreements.
 
-The scripts need Python 3 with `python-docx` and `Pillow` (`pip install python-docx pillow`). Paths below are relative to this skill's folder.
+The scripts need Python 3 with `python-docx` and `Pillow` (`pip install python-docx pillow`).
+
+**This skill's folder:** `{{SKILL_DIR}}`. If the folder was moved, use the absolute path of the folder containing this SKILL.md instead. Call scripts by that absolute path, because your working directory is the user's project.
 
 **Language:** write the report in the language of `rules.json` → `"language"` (the language of the original examples), using the headings, labels and caption words from `rules.json` exactly. Talk to the user in the language they write to you in.
 
@@ -33,7 +35,7 @@ Put images in a folder next to the report (e.g. `<output dir>/labN_shots/`), nam
 
 **Automatic mode:**
 - **Terminal output** (installs, builds, test runs, API calls): run the real command and render it:
-  `python scripts/terminal_screenshot.py --cmd "<command>" --cwd <project> --out <shots>/01_install.png`
+  `python "{{SKILL_DIR}}/scripts/terminal_screenshot.py" --cmd "<command>" --cwd <project> --out <shots>/01_install.png`
   For output you already captured: `--text-file out.txt --prompt "<command>"`. Never type or edit the output by hand.
 - **Web pages / UI**: use your browser tool's screenshot if you have one, or Playwright if it is installed in the project. Show the real running app.
 - **Code**: prefer a short code block in the report (`code` block). Screenshot code only if `style.md` says the examples show code as images.
@@ -44,7 +46,7 @@ Put images in a folder next to the report (e.g. `<output dir>/labN_shots/`), nam
 
 ## 4. Write the content spec
 
-Write `spec.json` (not inside the project's source; a scratch or reports folder is fine). Format: `spec.example.json`. Rules for the content:
+Write `spec.json` (not inside the project's source; a scratch or reports folder is fine). Format: `{{SKILL_DIR}}/spec.example.json`. Rules for the content:
 - Title fields: `lab_number`, `topic`, `year` and any `fields` your template needs (see `profile.md`).
 - `tasks`: copied verbatim from the assignment.
 - `sections`: as `style.md` describes (usually one per task); blocks: `p`, `bullets`, `numbered`, `code`, `figure`, `table`, `subheading`, `link`, `page_break`.
@@ -54,12 +56,12 @@ Write `spec.json` (not inside the project's source; a scratch or reports folder 
 ## 5. Build and check
 
 ```bash
-python scripts/build_report.py spec.json
-python scripts/check_report.py <output.docx>
+python "{{SKILL_DIR}}/scripts/build_report.py" spec.json
+python "{{SKILL_DIR}}/scripts/check_report.py" <output.docx>
 ```
 Fix every ERROR (in the spec or in `rules.json` if a rule itself is wrong; then tell the user). Placeholder warnings are expected in manual mode.
 
-Optional visual check (needs LibreOffice): `python scripts/preview.py <output.docx>`; look at every page image (title page on one page, figures readable, tables fit).
+Optional visual check (needs LibreOffice): `python "{{SKILL_DIR}}/scripts/preview.py" <output.docx>`; look at every page image (title page on one page, figures readable, tables fit).
 
 ## 6. Hand over
 
@@ -67,4 +69,4 @@ Tell the user: where the file is, page count, which figures are placeholders (nu
 
 ## Updating the rules
 
-When the user corrects the format (e.g. "captions in italics", "2 cm margins"), change `rules.json`, run `python scripts/rules_to_md.py`, and rebuild. Corrections to wording go into `style.md`. The user's word beats the examples.
+When the user corrects the format (e.g. "captions in italics", "2 cm margins"), change `rules.json`, run `python "{{SKILL_DIR}}/scripts/rules_to_md.py"`, and rebuild. Corrections to wording go into `style.md`. The user's word beats the examples.

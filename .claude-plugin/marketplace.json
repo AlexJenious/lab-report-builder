@@ -1,0 +1,14 @@
+{
+  "name": "lab-report-builder",
+  "description": "Lab Report Builder: turn your example lab reports into a skill that writes new reports in the same format.",
+  "owner": { "name": "AlexJenious" },
+  "plugins": [
+    {
+      "name": "lab-report-builder",
+      "source": "./",
+      "description": "Learns your lab report format from your own example reports (any language) and creates a personal skill that does new lab assignments and writes their reports by those rules, with screenshots and captions.",
+      "category": "productivity",
+      "tags": ["education", "reports", "docx"]
+    }
+  ]
+}

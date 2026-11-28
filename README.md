@@ -2,7 +2,7 @@
 
 Скіл для AI-агентів (Claude Code та інших, що підтримують формат `SKILL.md`), який **вчиться оформлювати звіти до лабораторних так, як це робите саме ви**, будь-якою мовою, і створює для вас окремий скіл. Цей новий скіл потім виконує нові лабораторні та пише до них звіти за вашими правилами: зі скриншотами, підписами, таблицями та титульною сторінкою.
 
-> **English:** an agent skill that learns how *your* lab reports are formatted from your own examples (in any language) and generates a personal skill that does new lab assignments and writes their reports by those rules, with screenshots and captions. Install: clone this repo into your agent's skills folder (Claude Code: `~/.claude/skills/lab-report-builder`), `pip install python-docx pillow`, then give the agent your example reports.
+> **English:** an agent skill that learns how *your* lab reports are formatted from your own examples (in any language) and generates a personal skill that does new lab assignments and writes their reports by those rules, with screenshots and captions. Install in Claude: Settings → Plugins → Add marketplace → Add from repository → `https://github.com/AlexJenious/lab-report-builder`, or `/plugin marketplace add AlexJenious/lab-report-builder` then `/plugin install lab-report-builder@lab-report-builder`. Any other agent: clone this repo into its skills folder. Requires `pip install python-docx pillow`.
 
 ## Мови
 
@@ -28,7 +28,30 @@
 pip install python-docx pillow
 ```
 
-Цей репозиторій і є папкою скіла (`SKILL.md` у корені). Склонуйте його в папку скілів вашого агента:
+### Варіант 1: як плагін Claude (рекомендовано)
+
+Репозиторій є маркетплейсом плагінів. Оновлення приходять автоматично після кожного нового коміту.
+
+**У застосунку Claude:** аватар зліва внизу → **Settings** → **Plugins** → **Add marketplace** → **Add from repository** → вставте посилання:
+
+```
+https://github.com/AlexJenious/lab-report-builder
+```
+
+Потім увімкніть плагін **lab-report-builder** зі списку.
+
+**У терміналі Claude Code:**
+
+```
+/plugin marketplace add AlexJenious/lab-report-builder
+/plugin install lab-report-builder@lab-report-builder
+```
+
+Поки репозиторій приватний, додати його може лише той, кого власник додав у collaborators. На комп'ютері також має бути вхід у GitHub для git: найпростіше `gh auth login`, а потім `gh auth setup-git`.
+
+### Варіант 2: як звичайна папка скіла (будь-який агент)
+
+Репозиторій також є папкою скіла (`SKILL.md` у корені). Склонуйте його в папку скілів вашого агента:
 
 - **Claude Code:** `~/.claude/skills/lab-report-builder` (для всіх проєктів) або `<проєкт>/.claude/skills/lab-report-builder` (лише для одного проєкту).
 - **Інші агенти з підтримкою `SKILL.md`:** у їхню папку скілів (див. документацію агента).
@@ -36,6 +59,10 @@ pip install python-docx pillow
 ```bash
 git clone https://github.com/AlexJenious/lab-report-builder.git ~/.claude/skills/lab-report-builder
 ```
+
+Не встановлюйте обома способами одночасно, інакше скіл з'явиться двічі.
+
+Створені вами особисті скіли (`lab-report-<назва>`) зберігаються окремо, у `~/.claude/skills/`, тож оновлення плагіна їх не зачіпає.
 
 Необов'язково, для візуальної перевірки сторінок: LibreOffice і `pip install pymupdf`.
 
@@ -54,7 +81,8 @@ git clone https://github.com/AlexJenious/lab-report-builder.git ~/.claude/skills
 ## Що всередині
 
 ```
-lab-report-builder/             (корінь репозиторію)
+lab-report-builder/             (корінь репозиторію: і маркетплейс, і плагін, і скіл)
+  .claude-plugin/               marketplace.json + plugin.json для встановлення як плагін
   SKILL.md                      інструкція для агента: як зробити скіл з прикладів
   references/rules-schema.md    формат rules.json
   scripts/

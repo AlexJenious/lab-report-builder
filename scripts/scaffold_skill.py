@@ -36,7 +36,7 @@ def main():
 
     with open(os.path.join(KIT, "SKILL.md.tmpl"), encoding="utf-8") as f:
         skill = f.read()
-    skill = skill.replace("{{SKILL_NAME}}", args.name).replace("{{TITLE}}", args.title).replace("{{TRIGGERS}}", args.triggers)
+    skill = skill.replace("{{SKILL_DIR}}", dest.replace("\\", "/")).replace("{{SKILL_NAME}}", args.name).replace("{{TITLE}}", args.title).replace("{{TRIGGERS}}", args.triggers)
     with open(os.path.join(dest, "SKILL.md"), "w", encoding="utf-8") as f:
         f.write(skill)
 

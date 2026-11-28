@@ -1,0 +1,9 @@
+{
+  "name": "lab-report-builder",
+  "displayName": "Lab Report Builder",
+  "description": "Learns your lab report format from your own example reports (any language) and creates a personal skill that does new lab assignments and writes their reports by those rules, with screenshots and captions.",
+  "author": { "name": "AlexJenious" },
+  "homepage": "https://github.com/AlexJenious/lab-report-builder",
+  "repository": "https://github.com/AlexJenious/lab-report-builder",
+  "keywords": ["lab report", "university", "docx", "report formatting", "звіт", "отчёт"]
+}
