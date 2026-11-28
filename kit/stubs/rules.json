@@ -1,0 +1,148 @@
+{
+  "language": "en",
+  "page": {
+    "size": "A4",
+    "margins_cm": {
+      "top": 2.0,
+      "bottom": 2.0,
+      "left": 3.0,
+      "right": 1.5
+    },
+    "page_numbers": {
+      "enabled": false,
+      "position": "",
+      "skip_title_page": true
+    }
+  },
+  "font": {
+    "name": "Times New Roman",
+    "size": 14
+  },
+  "line_spacing": 1.5,
+  "file_name": "lab{lab_number}_report.docx",
+  "placeholder_text": "[Insert screenshot: {what}]",
+  "numbering": {
+    "figure": "continuous",
+    "table": "continuous"
+  },
+  "elements": {
+    "body": {
+      "align": "justify",
+      "first_line_indent_cm": 1.25,
+      "space_after_pt": 0
+    },
+    "label": {
+      "bold": true
+    },
+    "heading": {
+      "align": "center",
+      "bold": true,
+      "space_before_pt": 6,
+      "space_after_pt": 6,
+      "keep_with_next": true
+    },
+    "label_heading": {
+      "align": "justify",
+      "bold": true,
+      "first_line_indent_cm": 1.25
+    },
+    "task_item": {
+      "align": "justify"
+    },
+    "section_heading": {
+      "align": "justify",
+      "bold": false,
+      "number_format": "{n}. ",
+      "first_line_indent_cm": 1.25,
+      "space_before_pt": 6,
+      "keep_with_next": true
+    },
+    "subsection_heading": {
+      "align": "justify",
+      "bold": false,
+      "number_format": "{s}.{n}. ",
+      "first_line_indent_cm": 1.25,
+      "keep_with_next": true
+    },
+    "list_item": {
+      "align": "justify",
+      "marker": "–",
+      "first_line_indent_cm": 1.25
+    },
+    "code": {
+      "font": "Courier New",
+      "size": 12,
+      "align": "left",
+      "line_spacing": 1.0
+    },
+    "figure": {
+      "align": "center",
+      "max_width_cm": 16,
+      "keep_with_next": true
+    },
+    "figure_caption": {
+      "pattern": "Figure {n} – {title}",
+      "position": "below",
+      "align": "center",
+      "space_after_pt": 6
+    },
+    "table_caption": {
+      "pattern": "Table {n} – {title}",
+      "position": "above",
+      "align": "left",
+      "keep_with_next": true
+    },
+    "table": {
+      "font_size": 12,
+      "header_bold": true,
+      "header_align": "center",
+      "cell_align": "left",
+      "border_color": "000000",
+      "border_size": 4,
+      "line_spacing": 1.0
+    },
+    "link": {
+      "align": "left",
+      "url_on_new_line": true
+    },
+    "conclusion_text": {
+      "align": "justify",
+      "first_line_indent_cm": 1.25
+    }
+  },
+  "structure": [
+    {
+      "type": "page_break"
+    },
+    {
+      "type": "text",
+      "key": "goal",
+      "label": "Goal:",
+      "required": true
+    },
+    {
+      "type": "heading",
+      "text": "Tasks:",
+      "element": "label_heading"
+    },
+    {
+      "type": "tasks",
+      "number_format": "{n}. "
+    },
+    {
+      "type": "heading",
+      "text": "Procedure"
+    },
+    {
+      "type": "sections"
+    },
+    {
+      "type": "heading",
+      "text": "Conclusions"
+    },
+    {
+      "type": "conclusion"
+    }
+  ],
+  "extra_rules": []
+}

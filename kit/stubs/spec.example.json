@@ -1,0 +1,91 @@
+{
+  "lab_number": 3,
+  "topic": "Topic exactly as in the assignment",
+  "year": 2026,
+  "fields": {
+    "VARIANT": "7"
+  },
+  "goal": "The goal in the report's language, 2–4 sentences.",
+  "tasks": [
+    "Task 1 verbatim from the assignment",
+    "Task 2 verbatim"
+  ],
+  "sections": [
+    {
+      "title": "Task 1 (or its short name)",
+      "blocks": [
+        {
+          "p": "What had to be done, what was chosen and why, how it was done."
+        },
+        {
+          "code": "npm install some-package"
+        },
+        {
+          "figure": {
+            "caption": "Package installation output",
+            "image": "shots/01_install.png"
+          }
+        },
+        {
+          "table": {
+            "caption": "Comparison of options",
+            "columns": [
+              "Option",
+              "Pros",
+              "Cons"
+            ],
+            "rows": [
+              [
+                "A",
+                "…",
+                "…"
+              ]
+            ],
+            "widths": [
+              1,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "bullets": [
+            "item",
+            "item"
+          ]
+        },
+        {
+          "subheading": "A subsection, if needed"
+        },
+        {
+          "figure": {
+            "caption": "Login page",
+            "placeholder": "browser: the /login page of the running app"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Publishing the changes",
+      "blocks": [
+        {
+          "p": "The changes were made in a separate branch …"
+        },
+        {
+          "link": {
+            "label": "Repository:",
+            "url": "https://github.com/user/repo"
+          }
+        }
+      ]
+    }
+  ],
+  "conclusion": {
+    "intro": "During this lab …",
+    "items": [
+      "result 1;",
+      "result 2."
+    ]
+  },
+  "output": "reports/lab3_Surname.docx"
+}

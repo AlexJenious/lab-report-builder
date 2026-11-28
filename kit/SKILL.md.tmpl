@@ -1,0 +1,70 @@
+---
+name: {{SKILL_NAME}}
+description: Does a lab assignment and writes its report as a .docx in the exact format of {{TITLE}}, following the rules learned from that person's own reports. Use when the user gives a lab assignment (завдання, методичка) and wants it done and/or written up, or asks to write, redo or check a lab report for this course. {{TRIGGERS}}
+---
+
+# Lab report: {{TITLE}}
+
+This skill has three parts. Read them before writing:
+- `rules.md`: formatting rules in plain words (generated from `rules.json`, which the scripts apply).
+- `style.md`: how the text is written (voice, section contents, length, phrases).
+- `profile.md`: student data, file naming, where to save, delivery agreements.
+
+The scripts need Python 3 with `python-docx` and `Pillow` (`pip install python-docx pillow`). Paths below are relative to this skill's folder.
+
+**Language:** write the report in the language of `rules.json` → `"language"` (the language of the original examples), using the headings, labels and caption words from `rules.json` exactly. Talk to the user in the language they write to you in.
+
+## 1. Start: ask before working
+
+Get, in one message (skip what the user already said or `profile.md` fixes):
+1. **The assignment**: text, file or link with the lab number, topic, goal and task list.
+2. **Do the lab or only the report?** If the work is already done, read it (repo diff, files, outputs) instead of redoing it.
+3. **Screenshots: automatic or manual?**
+   - *automatic*: you capture them yourself where you can; anything you cannot capture becomes a captioned placeholder.
+   - *manual*: every screenshot becomes a captioned placeholder that says exactly what to capture; the user pastes the images.
+
+## 2. Do the lab
+
+Work through every task of the assignment in the user's project. Follow the project's own conventions, and `profile.md` for commits and branches (when unsure, don't commit or push; ask). While working, note what each screenshot should show and save the real outputs you will need: commands you ran and their output, test results, URLs of pages.
+
+## 3. Collect screenshots
+
+Put images in a folder next to the report (e.g. `<output dir>/labN_shots/`), named by figure order.
+
+**Automatic mode:**
+- **Terminal output** (installs, builds, test runs, API calls): run the real command and render it:
+  `python scripts/terminal_screenshot.py --cmd "<command>" --cwd <project> --out <shots>/01_install.png`
+  For output you already captured: `--text-file out.txt --prompt "<command>"`. Never type or edit the output by hand.
+- **Web pages / UI**: use your browser tool's screenshot if you have one, or Playwright if it is installed in the project. Show the real running app.
+- **Code**: prefer a short code block in the report (`code` block). Screenshot code only if `style.md` says the examples show code as images.
+- **Things you can't see** (desktop apps, phone, the user's accounts): a placeholder with exact instructions.
+- If terminal output contains non-Latin characters that render as boxes, pass a font that has them: `--font <path to .ttf/.ttc>`.
+
+**Manual mode:** a placeholder for each figure: `{"figure": {"caption": "...", "placeholder": "what exactly to capture and from where"}}`.
+
+## 4. Write the content spec
+
+Write `spec.json` (not inside the project's source; a scratch or reports folder is fine). Format: `spec.example.json`. Rules for the content:
+- Title fields: `lab_number`, `topic`, `year` and any `fields` your template needs (see `profile.md`).
+- `tasks`: copied verbatim from the assignment.
+- `sections`: as `style.md` describes (usually one per task); blocks: `p`, `bullets`, `numbered`, `code`, `figure`, `table`, `subheading`, `link`, `page_break`.
+- Captions are given WITHOUT the number: the builder numbers figures and tables and formats captions per `rules.json`. When referring to them in text, count them in order of appearance.
+- Write in the language, voice and length from `style.md`. Describe only work that was really done; real numbers only.
+
+## 5. Build and check
+
+```bash
+python scripts/build_report.py spec.json
+python scripts/check_report.py <output.docx>
+```
+Fix every ERROR (in the spec or in `rules.json` if a rule itself is wrong; then tell the user). Placeholder warnings are expected in manual mode.
+
+Optional visual check (needs LibreOffice): `python scripts/preview.py <output.docx>`; look at every page image (title page on one page, figures readable, tables fit).
+
+## 6. Hand over
+
+Tell the user: where the file is, page count, which figures are placeholders (number + what to capture), anything from the assignment you could not do. If the user pastes screenshots by hand later, they can run `check_report.py` again.
+
+## Updating the rules
+
+When the user corrects the format (e.g. "captions in italics", "2 cm margins"), change `rules.json`, run `python scripts/rules_to_md.py`, and rebuild. Corrections to wording go into `style.md`. The user's word beats the examples.
